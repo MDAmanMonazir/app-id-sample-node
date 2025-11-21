@@ -1,0 +1,173 @@
+/* ------------------------------ */
+/*      GENERAL THEME STYLE       */
+/* ------------------------------ */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0c1b3a, #0d3b66);
+    background-attachment: fixed;
+    color: white;
+}
+
+
+/* ------------------------------ */
+/*           HEADER               */
+/* ------------------------------ */
+.header {
+    width: 95.5%;
+    padding: 14px 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    margin-left: 2vw;
+    width: 40px;
+}
+
+.brand-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-greet {
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.logout-btn {
+    margin-right: 4vw;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff5555, #ff884d);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 18px rgba(255, 99, 99, 0.4);
+}
+
+
+/* ------------------------------ */
+/*          DASHBOARD             */
+/* ------------------------------ */
+.dashboard {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    gap: 30px;
+}
+
+
+/* ------------------------------ */
+/*         GLASS CARDS            */
+/* ------------------------------ */
+.glass-card {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 18px;
+    padding: 25px 30px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0px 0px 35px rgba(0, 179, 255, 0.12);
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ------------------------------ */
+/*         UPLOAD SECTION         */
+/* ------------------------------ */
+.upload-card h3 {
+    margin-bottom: 6px;
+}
+
+.small-text {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: 16px;
+}
+
+.file-input {
+    padding: 12px;
+    border-radius: 10px;
+    width: 100%;
+    border: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    margin-bottom: 20px;
+}
+
+.analyze-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2196F3, #00BCD4);
+    box-shadow: 0px 8px 20px rgba(0, 200, 255, 0.4);
+    transition: 0.3s ease;
+}
+
+.analyze-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(0, 200, 255, 0.6);
+}
+
+
+/* ------------------------------ */
+/*         AI OUTPUT BOX          */
+/* ------------------------------ */
+.ai-output {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.09);
+    border-left: 4px solid #00eaff;
+}
+
+.ai-output h4 {
+    margin-top: 0;
+}
+
+#summaryText {
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+
+/* ------------------------------ */
+/*          TOKEN SECTION         */
+/* ------------------------------ */
+
+
+#idTokenPayload {
+    margin-top: 10px;
+}
+

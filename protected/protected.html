@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedExplain AI – Dashboard</title>
+    <link rel="stylesheet" href="stylesheets/protected.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://code.jquery.com/jquery-3.1.1.js"></script>
+    <link rel="stylesheet" href="stylesheets/jquery.json-viewer.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="logo-area">
+        <img src="images/app_id_icon.svg" class="logo-icon" alt="logo">
+        <span class="brand-name">MedExplain AI</span>
+    </div>
+
+    <div class="user-area">
+        <span id="userNameSpanNav" class="user-greet"></span>
+        <a href="/logout" aria-label="logout">
+            <button class="logout-btn">Logout</button>
+        </a>
+    </div>
+</header>
+
+
+<!-- Main Dashboard Container -->
+<div class="dashboard">
+
+    <!-- Welcome Section -->
+    <section class="welcome-card glass-card">
+        <h2>Welcome, <span id="userNameSpan"></span> 👋</h2>
+        <p>Upload a report and let our AI simplify it for you in easy language.</p>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-card glass-card">
+        <h3>Upload Patient Report</h3>
+        <p class="small-text">Supported formats: PDF, JPG, PNG</p>
+
+        <input type="file" id="fileUpload" class="file-input" accept=".pdf, .png, .jpg, .jpeg">
+
+        <button class="analyze-btn">Analyze Report</button>
+
+        <!-- AI Output -->
+        <div class="ai-output" id="aiOutput" style="display:none;">
+            <h4>AI Summary</h4>
+            <p id="summaryText">Your explanation will appear here...</p>
+        </div>
+    </section>
+
+    // Demo AI output (replace with backend later)
+    document.querySelector(".analyze-btn").addEventListener("click", () => {
+        document.getElementById("aiOutput").style.display = "block";
+        document.getElementById("summaryText").innerText =
+            "🔍 AI is analyzing your report...\n(This is sample text. Connect backend API here.)";
+    });
+</script>
+
+</body>
+</html>
