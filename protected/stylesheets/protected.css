@@ -114,13 +114,52 @@ body {
 }
 
 .file-input {
-    padding: 12px;
-    border-radius: 10px;
-    width: 100%;
-    border: none;
-    background: rgba(255, 255, 255, 0.12);
-    color: white;
+    display: none;
+}
+
+.upload-area {
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
     margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.upload-area:hover {
+    border-color: rgba(0, 200, 255, 0.6);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.upload-area.drag-over {
+    border-color: #00BCD4;
+    background: rgba(0, 188, 212, 0.1);
+}
+
+.file-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.upload-icon {
+    font-size: 3rem;
+}
+
+.file-info {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.file-info p {
+    margin: 5px 0;
 }
 
 .analyze-btn {
@@ -131,13 +170,41 @@ body {
     border-radius: 12px;
     cursor: pointer;
     background: linear-gradient(135deg, #2196F3, #00BCD4);
+    color: white;
+    font-weight: 600;
     box-shadow: 0px 8px 20px rgba(0, 200, 255, 0.4);
     transition: 0.3s ease;
+    margin-bottom: 20px;
 }
 
-.analyze-btn:hover {
+.analyze-btn:hover:not(:disabled) {
     transform: translateY(-3px);
     box-shadow: 0 14px 28px rgba(0, 200, 255, 0.6);
+}
+
+.analyze-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.loading-spinner {
+    text-align: center;
+    padding: 30px;
+}
+
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top: 4px solid #00BCD4;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 
@@ -146,19 +213,85 @@ body {
 /* ------------------------------ */
 .ai-output {
     margin-top: 20px;
-    padding: 18px;
+    padding: 25px;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.09);
     border-left: 4px solid #00eaff;
 }
 
-.ai-output h4 {
-    margin-top: 0;
+.output-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-#summaryText {
-    line-height: 1.5;
-    white-space: pre-wrap;
+.output-header h4 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.download-btn {
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4);
+}
+
+.report-sections {
+    display: grid;
+    gap: 20px;
+}
+
+.report-section {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border-left: 3px solid #00BCD4;
+}
+
+.report-section h5 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    color: #00BCD4;
+}
+
+.report-content {
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.report-content p {
+    margin: 8px 0;
+}
+
+.report-content li {
+    margin: 6px 0;
+    padding-left: 10px;
+}
+
+.report-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.report-content li:before {
+    content: "• ";
+    color: #00BCD4;
+    font-weight: bold;
+    margin-right: 8px;
 }
 
 
@@ -169,5 +302,100 @@ body {
 
 #idTokenPayload {
     margin-top: 10px;
+}
+
+/* ------------------------------ */
+/*      REPORT HISTORY SECTION    */
+/* ------------------------------ */
+.history-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.history-list {
+    display: grid;
+    gap: 15px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    opacity: 0.6;
+    font-style: italic;
+}
+
+.history-item {
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.3s ease;
+}
+
+.history-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.history-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.history-date {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.history-filename {
+    font-weight: 600;
+    color: #00BCD4;
+}
+
+.history-item-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.view-btn, .download-btn-small {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.view-btn {
+    background: linear-gradient(135deg, #2196F3, #00BCD4);
+    color: white;
+}
+
+.download-btn-small {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+.view-btn:hover, .download-btn-small:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ------------------------------ */
+/*      WELCOME SECTION           */
+/* ------------------------------ */
+.welcome-card h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    margin-bottom: 0;
+    opacity: 0.9;
 }
 
